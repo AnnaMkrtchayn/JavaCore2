@@ -52,9 +52,9 @@ public class Company {
 
     @Override
     public String toString() {
-        return "Company ID: " + companyId + "\n" +
-                "Name: " + name + "\n" +
-                "Industry: " + industry + "\n" +
+        return "Company ID: " + companyId +
+                "Name: " + name +
+                "Industry: " + industry +
                 "Country: " + country;
     }
 
