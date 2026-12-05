@@ -15,7 +15,7 @@ public class FileAnalyzerMain {
             System.out.println(analyzer.readFile(path));
             System.out.println();
 
-            System.out.println("Total words: " + analyzer.countWords(path));
+            System.out.println("Total words:  " + analyzer.countWords(path));
             System.out.println("Total characters: " + analyzer.countCharacters(path));
             System.out.println("Total lines: " + analyzer.countLines(path));
             System.out.println("Word 'java' occurrences: " + analyzer.countWordOccurrences(path, "java"));

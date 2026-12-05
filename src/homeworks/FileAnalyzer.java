@@ -247,7 +247,7 @@ public class FileAnalyzer {
             writer.newLine();
             writer.write("Total lines: " + lines);
             writer.newLine();
-            writer.write("Longest word: " + longestWord);
+            writer.write("Longest word : " + longestWord);
             writer.newLine();
             writer.write("Longest line: " + longestLine);
             writer.newLine();
