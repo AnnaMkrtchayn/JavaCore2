@@ -15,15 +15,17 @@ public class FileAnalyzerMain {
             System.out.println(analyzer.readFile(path));
             System.out.println();
 
-            System.out.println("Total words:  " + analyzer.countWords(path));
+            System.out.println("Total words: " + analyzer.countWords(path));
             System.out.println("Total characters: " + analyzer.countCharacters(path));
             System.out.println("Total lines: " + analyzer.countLines(path));
             System.out.println("Word 'java' occurrences: " + analyzer.countWordOccurrences(path, "java"));
             System.out.println("Longest word: " + analyzer.findLongestWord(path));
             System.out.println("Character 'a' count: " + analyzer.countCharacter(path, 'a'));
             System.out.println("Longest line: " + analyzer.findLongestLine(path));
+
+            // Бонусные методы
             System.out.println("Total sentences: " + analyzer.countSentences(path));
-            System.out.println("Replaced Text ('Java' -> 'Kotlin')");
+            System.out.println("Replaced Text ('Java' -> 'Python')");
             System.out.println(analyzer.replaceWord(path, "Java", "Python"));
 
             String reportPath = "analysis_report.txt";
@@ -46,7 +48,6 @@ public class FileAnalyzerMain {
         String emptyPath = "empty_test_temp.txt";
         try {
             try (FileWriter writer = new FileWriter(emptyPath)) {
-
             }
             System.out.println("Empty file words: " + analyzer.countWords(emptyPath));
             System.out.println("Empty file lines: " + analyzer.countLines(emptyPath));

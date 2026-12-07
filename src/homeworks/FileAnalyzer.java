@@ -5,23 +5,13 @@ import java.io.BufferedWriter;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 public class FileAnalyzer {
 
     public String readFile(String path) throws IOException {
-        StringBuilder content = new StringBuilder();
-        try (BufferedReader reader = new BufferedReader(new FileReader(path))) {
-            String line;
-            boolean isFirstLine = true;
-            while ((line = reader.readLine()) != null) {
-                if (!isFirstLine) {
-                    content.append(" ");
-                }
-                content.append(line);
-                isFirstLine = false;
-            }
-        }
-        return content.toString();
+        return Files.readString(Path.of(path));
     }
 
     public int countWords(String path) throws IOException {
@@ -198,16 +188,7 @@ public class FileAnalyzer {
                 currentToken.append(ch);
             } else {
                 if (currentToken.length() > 0) {
-                    String tokenStr = currentToken.toString();
-                    String prefix = extractLeadingPunctuation(tokenStr);
-                    String suffix = extractTrailingPunctuation(tokenStr);
-                    String core = tokenStr.substring(prefix.length(), tokenStr.length() - suffix.length());
-
-                    if (core.equals(oldWord)) {
-                        result.append(prefix).append(newWord).append(suffix);
-                    } else {
-                        result.append(tokenStr);
-                    }
+                    appendProcessedToken(result, currentToken.toString(), oldWord, newWord);
                     currentToken.setLength(0);
                 }
                 result.append(ch);
@@ -215,16 +196,7 @@ public class FileAnalyzer {
         }
 
         if (currentToken.length() > 0) {
-            String tokenStr = currentToken.toString();
-            String prefix = extractLeadingPunctuation(tokenStr);
-            String suffix = extractTrailingPunctuation(tokenStr);
-            String core = tokenStr.substring(prefix.length(), tokenStr.length() - suffix.length());
-
-            if (core.equals(oldWord)) {
-                result.append(prefix).append(newWord).append(suffix);
-            } else {
-                result.append(tokenStr);
-            }
+            appendProcessedToken(result, currentToken.toString(), oldWord, newWord);
         }
 
         return result.toString();
@@ -247,10 +219,22 @@ public class FileAnalyzer {
             writer.newLine();
             writer.write("Total lines: " + lines);
             writer.newLine();
-            writer.write("Longest word : " + longestWord);
+            writer.write("Longest word: " + longestWord);
             writer.newLine();
             writer.write("Longest line: " + longestLine);
             writer.newLine();
+        }
+    }
+
+    private void appendProcessedToken(StringBuilder result, String tokenStr, String oldWord, String newWord) {
+        String prefix = extractLeadingPunctuation(tokenStr);
+        String suffix = extractTrailingPunctuation(tokenStr);
+        String core = tokenStr.substring(prefix.length(), tokenStr.length() - suffix.length());
+
+        if (core.equals(oldWord)) {
+            result.append(prefix).append(newWord).append(suffix);
+        } else {
+            result.append(tokenStr);
         }
     }
 
