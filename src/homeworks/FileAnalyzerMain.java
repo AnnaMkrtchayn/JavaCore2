@@ -23,7 +23,6 @@ public class FileAnalyzerMain {
             System.out.println("Character 'a' count: " + analyzer.countCharacter(path, 'a'));
             System.out.println("Longest line: " + analyzer.findLongestLine(path));
 
-            // Бонусные методы
             System.out.println("Total sentences: " + analyzer.countSentences(path));
             System.out.println("Replaced Text ('Java' -> 'Python')");
             System.out.println(analyzer.replaceWord(path, "Java", "Python"));
